@@ -4,4 +4,4 @@
 
 See full documentation in [README.md](README.md).
 
-This folder can be dropped into a local AI agent skill ecosystem (e.g. `/home/workdir/.grok/skills/`) for easy import and reuse.
+This folder can be dropped into a local AI agent skill ecosystem (e.g. `~/.config/agents/skills/`) for easy import and reuse.

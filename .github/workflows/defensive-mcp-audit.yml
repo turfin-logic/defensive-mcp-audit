@@ -2,26 +2,31 @@ name: Defensive MCP Audit
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
   schedule:
-    - cron: '0 9 * * 1'   # Weekly on Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   audit:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write   # Required to upload SARIF
+      security-events: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.11'
 
@@ -35,7 +40,7 @@ jobs:
           python defensive_mcp_audit.py --format sarif -o results.sarif
 
       - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@61cd654b0ac758aa1152c5dc14394473d3a4dce9 # v3
         with:
           sarif_file: results.sarif
           category: defensive-mcp-audit
@@ -45,7 +50,7 @@ jobs:
           python defensive_mcp_audit.py --format html -o audit-report.html
 
       - name: Upload HTML Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: defensive-mcp-audit-report
           path: audit-report.html

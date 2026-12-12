@@ -30,7 +30,7 @@ This tool gives you a fast, actionable audit of exactly those risks — with zer
 ## Quick Start
 
 ```bash
-git clone https://github.com/Stijnman/defensive-mcp-audit.git
+git clone https://github.com/turfin-logic/defensive-mcp-audit.git
 cd defensive-mcp-audit
 
 # Basic run
@@ -47,10 +47,10 @@ pip install "typer[all]" rich
 python3 defensive_mcp_audit.py --verbose
 ```
 
-## Installation (via pip)
+## Installation (from source)
 
 ```bash
-pip install defensive-mcp-audit[cli]
+pip install ".[cli]"
 
 defensive-mcp-audit --help
 ```
@@ -66,28 +66,6 @@ print(report["risk_level"], report["risk_score"])
 sarif = generate_sarif(report)
 html = generate_html_report(report)
 ```
-
-## Visual Assets
-
-### Repository Header / Social Preview
-
-**Dark theme (recommended):**
-
-![defensive-mcp-audit Header](assets/defensive-mcp-audit-header-dark.jpg)
-
-**Light theme variant:**
-
-![defensive-mcp-audit Header Light](assets/defensive-mcp-audit-header-light.jpg)
-
-### Logo / Icon
-
-![defensive-mcp-audit Logo](assets/defensive-mcp-audit-logo.png)
-
-### Demo / Usage Thumbnail
-
-![Demo Thumbnail](assets/defensive-mcp-audit-demo-thumb.jpg)
-
-> **Note:** Download the generated images from the `imagine_images` folder and place them in an `assets/` directory at the root of the repository.
 
 ## GitHub Actions Example (SARIF upload)
 
